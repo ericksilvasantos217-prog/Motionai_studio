@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotionAI Studio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #10111b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  background: #1b1d2b;
+  padding: 22px;
+  border-radius: 18px;
+}
+h1 { text-align: center; color: #a78bfa; }
+p { text-align: center; color: #bbb; }
+.upload {
+  display: block;
+  padding: 35px 15px;
+  border: 2px dashed #9271ed;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+input[type=file] { display: none; }
+img {
+  max-width: 100%;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid #555;
+  background: #292b3b;
+  color: white;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 18px;
+  background: #7955e8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+#status { text-align: center; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>MotionAI Studio</h1>
+  <p>Transforme suas imagens em vídeos com IA</p>
+
+  <label class="upload" for="image">
+    📸<br><br>
+    Clique para enviar sua imagem
+    <input type="file" id="image" accept="image/*">
+  </label>
+
+  <img id="preview" style="display:none">
+
+  <h3>Descreva o movimento</h3>
+  <textarea id="prompt" rows="4"
+  placeholder="Ex: A pessoa sorri, o cabelo se movimenta com o vento..."></textarea>
+
+  <h3>Duração do vídeo</h3>
+  <select id="duration">
+    <option value="5">5 segundos</option>
+    <option value="10">10 segundos</option>
+  </select>
+
+  <button onclick="generate()">GERAR VÍDEO</button>
+  <div id="status"></div>
+</div>
+
+<script>
+const imageInput = document.getElementById("image");
+let selectedImage = null;
+
+imageInput.addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Selecione uma imagem válida.");
+    return;
+  }
+
+  selectedImage = file;
+  const preview = document.getElementById("preview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+function generate() {
+  if (!selectedImage) {
+    alert("Primeiro selecione uma imagem!");
+    return;
+  }
+
+  const prompt = document.getElementById("prompt").value.trim();
+
+  if (!prompt) {
+    alert("Descreva o movimento desejado!");
+    return;
+  }
+
+  document.getElementById("status").textContent =
+    "Interface pronta! Falta conectar o motor de geração de IA.";
+}
+</script>
+</body>
+</html>
