@@ -4,124 +4,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MotionAI Studio</title>
+<title>MotionAI Studio 18+</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 20px;
-  background: #10111b;
-  color: white;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#090914;color:#fff;
+ font-family:Arial,sans-serif;
 }
-.container {
-  max-width: 500px;
-  margin: 30px auto;
-  background: #1b1d2b;
-  padding: 22px;
-  border-radius: 18px;
+.container{
+ max-width:520px;margin:25px auto;
+ background:#151526;padding:24px;
+ border:1px solid #343052;
+ border-radius:20px;
 }
-h1 { text-align: center; color: #a78bfa; }
-p { text-align: center; color: #bbb; }
-.upload {
-  display: block;
-  padding: 35px 15px;
-  border: 2px dashed #9271ed;
-  border-radius: 14px;
-  text-align: center;
-  cursor: pointer;
+header{text-align:center;margin-bottom:25px}
+h1{color:#a78bfa;margin-bottom:8px}
+.tag{
+ display:inline-block;background:#35204c;
+ color:#e9d5ff;padding:6px 12px;
+ border-radius:20px;font-size:12px;
 }
-input[type=file] { display: none; }
-img {
-  max-width: 100%;
-  margin-top: 15px;
-  border-radius: 12px;
+p{color:#c4c1d6;line-height:1.5}
+label{display:block;margin:20px 0 8px;font-weight:bold}
+input[type=file],textarea,select{
+ width:100%;padding:13px;
+ border-radius:10px;border:1px solid #494466;
+ background:#0e0e1b;color:white;
 }
-textarea, select {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border-radius: 10px;
-  border: 1px solid #555;
-  background: #292b3b;
-  color: white;
+textarea{min-height:110px;resize:vertical}
+button{
+ width:100%;padding:15px;margin-top:20px;
+ border:0;border-radius:12px;
+ background:#8b5cf6;color:white;
+ font-size:16px;font-weight:bold;
 }
-button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 18px;
-  background: #7955e8;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
+button:disabled{opacity:.4}
+.check{
+ display:flex;gap:10px;align-items:flex-start;
+ margin-top:18px;color:#ddd;
+ font-size:14px;line-height:1.5;
 }
-#status { text-align: center; margin-top: 15px; }
+#preview{
+ display:none;width:100%;margin-top:15px;
+ border-radius:12px;max-height:350px;
+ object-fit:contain;
+}
+.notice{
+ margin-top:20px;padding:13px;
+ background:#252039;border-radius:10px;
+ font-size:13px;color:#d8d2ef;
+}
+#status{margin-top:15px;color:#c4b5fd}
+footer{text-align:center;color:#777;font-size:12px;margin-top:25px}
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>MotionAI Studio</h1>
-  <p>Transforme suas imagens em vídeos com IA</p>
+<main class="container">
+<header>
+<h1>MotionAI Studio</h1>
+<span class="tag">PLATAFORMA 18+</span>
+<p>Transforme imagens autorizadas em projetos de vídeo com inteligência artificial.</p>
+</header>
 
-  <label class="upload" for="image">
-    📸<br><br>
-    Clique para enviar sua imagem
-    <input type="file" id="image" accept="image/*">
-  </label>
+<label for="image">Imagem de origem</label>
+<input id="image" type="file" accept="image/*">
+<img id="preview" alt="Prévia da imagem">
 
-  <img id="preview" style="display:none">
+<label for="prompt">Descreva o movimento desejado</label>
+<textarea id="prompt" placeholder="Descreva os movimentos, a câmera, o ambiente e o estilo do vídeo..."></textarea>
 
-  <h3>Descreva o movimento</h3>
-  <textarea id="prompt" rows="4"
-  placeholder="Ex: A pessoa sorri, o cabelo se movimenta com o vento..."></textarea>
+<label for="duration">Duração desejada</label>
+<select id="duration">
+<option value="5">5 segundos</option>
+<option value="10">10 segundos</option>
+<option value="15">15 segundos</option>
+</select>
 
-  <h3>Duração do vídeo</h3>
-  <select id="duration">
-    <option value="5">5 segundos</option>
-    <option value="10">10 segundos</option>
-  </select>
+<label class="check">
+<input type="checkbox" id="adult">
+<span>Confirmo que tenho 18 anos ou mais.</span>
+</label>
 
-  <button onclick="generate()">GERAR VÍDEO</button>
-  <div id="status"></div>
+<label class="check">
+<input type="checkbox" id="consent">
+<span>Confirmo que tenho autorização e consentimento para usar a imagem enviada e que todas as pessoas retratadas são adultas.</span>
+</label>
+
+<button id="generate" disabled>Preparar geração de vídeo</button>
+
+<div id="status" role="status">
+Aguardando imagem e confirmações.
 </div>
 
+<div class="notice">
+<strong>Privacidade e segurança</strong>
+<p>Não envie imagens íntimas de terceiros sem consentimento. São proibidas imagens de menores de idade e representações sexuais não consensuais. A imagem selecionada nesta demonstração é apenas pré-visualizada no seu navegador.</p>
+</div>
+
+<footer>MotionAI Studio © 2026 · 18+</footer>
+</main>
+
 <script>
-const imageInput = document.getElementById("image");
-let selectedImage = null;
+const image=document.getElementById('image');
+const preview=document.getElementById('preview');
+const prompt=document.getElementById('prompt');
+const adult=document.getElementById('adult');
+const consent=document.getElementById('consent');
+const generate=document.getElementById('generate');
+const status=document.getElementById('status');
 
-imageInput.addEventListener("change", function() {
-  const file = this.files[0];
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    alert("Selecione uma imagem válida.");
-    return;
-  }
-
-  selectedImage = file;
-  const preview = document.getElementById("preview");
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
-});
-
-function generate() {
-  if (!selectedImage) {
-    alert("Primeiro selecione uma imagem!");
-    return;
-  }
-
-  const prompt = document.getElementById("prompt").value.trim();
-
-  if (!prompt) {
-    alert("Descreva o movimento desejado!");
-    return;
-  }
-
-  document.getElementById("status").textContent =
-    "Interface pronta! Falta conectar o motor de geração de IA.";
+function update(){
+ generate.disabled=!(
+ image.files.length &&
+ adult.checked &&
+ consent.checked &&
+ prompt.value.trim().length>0
+ );
 }
+
+image.addEventListener('change',()=>{
+ if(image.files[0]){
+ preview.src=URL.createObjectURL(image.files[0]);
+ preview.style.display='block';
+ }
+ update();
+});
+prompt.addEventListener('input',update);
+adult.addEventListener('change',update);
+consent.addEventListener('change',update);
+
+generate.addEventListener('click',()=>{
+ status.textContent='Interface preparada. A conexão com o servidor de geração de vídeos ainda será configurada.';
+});
 </script>
 </body>
 </html>
